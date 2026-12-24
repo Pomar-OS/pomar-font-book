@@ -1,0 +1,24 @@
+[Desktop Entry]
+Type=Application
+X-Pomar-Nome=fontes
+X-Pomar-Name[en]={fontes.en}
+Name=Fontes
+Name[en]=Fonts
+GenericName=Gerenciador de Fontes
+GenericName[en]=Font Manager
+Comment=Veja, instale, desative e organize as fontes
+Comment[en]=View, install, disable and organize fonts
+Exec=macbook-fontes %F
+Icon=macbook-fontes
+Terminal=false
+Categories=Utility;Qt;
+Keywords=fontes;tipos;tipografia;catálogo de fontes;font book;fonts;ttf;otf;instalar fonte;
+MimeType=font/ttf;font/otf;font/collection;font/woff;font/woff2;application/x-font-ttf;application/x-font-otf;application/vnd.ms-opentype;application/font-woff;application/x-font-ttc;
+StartupWMClass=macbook-fontes
+StartupNotify=true
+Actions=adicionar;
+
+[Desktop Action adicionar]
+Name=Instalar Fontes…
+Name[en]=Install Fonts…
+Exec=macbook-fontes --instalar %F

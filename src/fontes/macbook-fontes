@@ -1,0 +1,3 @@
+#!/bin/sh
+# Fontes (o Catálogo de Fontes do macOS). Arquivos de fonte como argumento abrem a prévia com "Instalar".
+exec python3 /usr/local/share/pomar/fontes/fontes.py "$@"
