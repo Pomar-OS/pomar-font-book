@@ -31,6 +31,10 @@ try:
     import marca
 except ImportError:
     marca = None
+try:
+    import som                        # comum/som.py: sons do sistema (Ajustes ▸ Som)
+except ImportError:
+    som = None
 
 from PyQt5.QtCore import (QAbstractListModel, QFileSystemWatcher, QMimeData, QModelIndex, QPointF, QRectF,  # noqa
                           QSize, QTimer, QUrl, Qt, pyqtSignal)
@@ -380,6 +384,8 @@ def instalar_arquivos(pai, caminhos, cat=None):
             perguntar(pai, nome_app(), f'Não foi possível instalar “{os.path.basename(c)}”.', str(e), aviso=True)
     if feitos:
         C.atualizar_cache_fontes()
+        if som is not None:
+            som.tocar('complete')
     return feitos
 
 
