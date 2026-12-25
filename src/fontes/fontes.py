@@ -1374,7 +1374,7 @@ class Janela(QMainWindow):
         def acao(m, nome, tecla, f, chave=None, marcavel=False):
             a = QAction(nome, self)
             if tecla:
-                a.setShortcut(QKeySequence(tecla))
+                a.setShortcuts([QKeySequence(x) for x in (tecla if isinstance(tecla, (list, tuple)) else [tecla])])
             a.setCheckable(marcavel)
             a.triggered.connect(lambda *_: f())
             m.addAction(a)
@@ -1391,7 +1391,7 @@ class Janela(QMainWindow):
         m.addSeparator()
         acao(m, 'Fechar', 'Ctrl+W', self.close)
         m = b.addMenu('Editar')
-        acao(m, 'Copiar', 'Ctrl+C', self.copiar, 'copiar')
+        acao(m, 'Copiar', ['Ctrl+C', 'Ctrl+Insert'], self.copiar, 'copiar')
         acao(m, 'Selecionar Tudo', 'Ctrl+A', lambda: self.vista.selectAll())
         m.addSeparator()
         acao(m, 'Desativar Família', 'Ctrl+Shift+E', self.alternar_ativa, 'ativar')

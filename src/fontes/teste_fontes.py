@@ -483,7 +483,8 @@ def main():
 
     @caso
     def nome_pela_marca():
-        assert F.nome_app() == 'Fontes'
+        # o nome vem do pacote de marca ativo (Fontes no Pomar, Catálogo de Fontes na marca apple)
+        assert F.nome_app() == (F.marca.nome('fontes', 'Fontes') if F.marca else 'Fontes')
         if F.marca:
             pac = os.path.join(TMP, 'marca-apple')
             os.makedirs(pac)
